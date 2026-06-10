@@ -45,7 +45,8 @@
   h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.05}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  @media(min-width:768px){.wrap{padding:0 24px}}
   .text-grad{
     background:var(--gradient);
     -webkit-background-clip:text;background-clip:text;
@@ -64,8 +65,8 @@
   .nav{display:flex;align-items:center;justify-content:space-between;padding:24px;font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);max-width:1200px;margin:0 auto}
   .nav a:hover{color:var(--fg)}
   /* hero — compact, fits laptop viewport */
-  .hero{padding:32px 0 56px}
-  .hero-grid{display:grid;gap:32px;align-items:center;grid-template-columns:1fr}
+  .hero{padding:16px 0 56px}
+  .hero-grid{display:grid;gap:32px;align-items:start;grid-template-columns:1fr}
   @media(min-width:980px){
     .hero-grid{grid-template-columns:1.25fr 1fr;gap:40px}
     .hero{padding:24px 0 48px;min-height:calc(100vh - 72px);display:flex;align-items:center}
@@ -137,7 +138,8 @@
   .final h2{font-size:clamp(2.25rem,6vw,4.5rem);line-height:1.05}
   /* footer */
   footer{border-top:1px solid var(--border);margin-top:0}
-  .footer-row{max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:16px;font-size:.875rem;color:var(--muted)}
+  .footer-row{max-width:1200px;margin:0 auto;padding:40px 32px;display:flex;flex-direction:column;gap:16px;font-size:.875rem;color:var(--muted)}
+  @media(min-width:768px){.footer-row{padding:40px 24px}}
   @media(min-width:768px){.footer-row{flex-direction:row;align-items:center;justify-content:space-between}}
   .brand{font-size:.72rem;text-transform:uppercase;letter-spacing:.25em;color:var(--fg);font-weight:800}
   /* === BLUR-IN SCROLL REVEAL === */
@@ -157,7 +159,7 @@
 <body>
 <header class="nav">
   <span>Agência de Tráfego Pago</span>
-  <a href="https://instagram.com/digitalboostermk" target="_blank" rel="noopener">@digitalboostermk</a>
+  <a href="https://instagram.com/digitalboostermkt" target="_blank" rel="noopener">@digitalboostermkt</a>
 </header>
 <main>
   <!-- HERO -->
@@ -172,7 +174,7 @@
         </h1>
         <p class="hero-lead reveal">Criamos uma operação de tráfego pago, posicionamento e conversão para gerar mais fluxo de procura pelo seu serviço, fortalecer sua autoridade e transformar marketing em crescimento previsível.</p>
         <div class="hero-cta reveal">
-          <a class="btn" href="https://whatsapp.faleconosco.chat/redirect/ad1590486" target="_blank" rel="noopener">Agendar diagnóstico estratégico <span aria-hidden>→</span></a>
+          <a class="btn" href="https://wa.me/553199785240" target="_blank" rel="noopener">Agendar diagnóstico estratégico <span aria-hidden>→</span></a>
         </div>
         <dl class="stats reveal">
           <div><dt>Clientes ativos</dt><dd class="text-grad">+40</dd></div>
@@ -289,7 +291,7 @@
       <div class="brand">Digital Booster</div>
       <div style="margin-top:4px">Agência de tráfego pago · © <span id="y"></span></div>
     </div>
-    <a href="https://instagram.com/digitalboostermk" target="_blank" rel="noopener">@digitalboostermk</a>
+    <a href="https://instagram.com/digitalboostermkt" target="_blank" rel="noopener">@digitalboostermkt</a>
   </div>
 </footer>
 <script>
