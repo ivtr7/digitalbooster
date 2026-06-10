@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Digital Booster — Agência de Tráfego Pago</title>
+<meta name="description" content="Tráfego pago, posicionamento e conversão para transformar marketing em crescimento previsível." />
+<meta property="og:title" content="Digital Booster — Agência de Tráfego Pago" />
+<meta property="og:description" content="Constância constrói resultados que talento sozinho nunca sustenta." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1110;
+    --fg:#f6efe6;
+    --muted:#a89a8e;
+    --card:#231715;
+    --border:rgba(160,120,90,.18);
+    --magenta:#c8348a;
+    --crimson:#d83a3a;
+    --amber:#e8954a;
+    --gold:#f1c64a;
+    --gradient:linear-gradient(110deg,#c8348a 0%,#d83a3a 30%,#e8954a 60%,#f1c64a 100%);
+    --shadow-glow:0 20px 60px -20px rgba(216,58,58,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Fira Sans",system-ui,sans-serif;
+    background-color:var(--bg);
+    color:var(--fg);
+    line-height:1.5;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(ellipse at top left,rgba(200,52,138,.10),transparent 50%),
+      radial-gradient(ellipse at bottom right,rgba(232,149,74,.08),transparent 50%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  main,header,footer{position:relative;z-index:2}
+  h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .text-grad{
+    background:var(--gradient);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.25em;color:var(--amber)}
+  .muted{color:var(--muted)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+    padding:1rem 2rem;border-radius:9999px;font-weight:700;font-size:1rem;letter-spacing:.01em;
+    background:var(--gradient);color:#1a1110;box-shadow:var(--shadow-glow);
+    transition:transform .25s ease,box-shadow .25s ease;cursor:pointer;border:0;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 30px 80px -20px rgba(216,58,58,.6)}
+  /* nav */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:24px;font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);max-width:1200px;margin:0 auto}
+  .nav a:hover{color:var(--fg)}
+  /* hero — compact, fits laptop viewport */
+  .hero{padding:32px 0 56px}
+  .hero-grid{display:grid;gap:32px;align-items:center;grid-template-columns:1fr}
+  @media(min-width:980px){
+    .hero-grid{grid-template-columns:1.25fr 1fr;gap:40px}
+    .hero{padding:24px 0 48px;min-height:calc(100vh - 72px);display:flex;align-items:center}
+    .hero>.hero-grid{width:100%}
+    .hero .btn{padding:.85rem 1.6rem;font-size:.95rem}
+  }
+  .pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border);background:rgba(35,23,21,.5);padding:5px 14px;border-radius:9999px;font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-bottom:18px;backdrop-filter:blur(8px)}
+  .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber)}
+  h1.hero-title{font-size:clamp(2rem,4.6vw,3.75rem);font-weight:900;line-height:1.02}
+  .hero-title span{display:inline}
+  .hero-lead{margin-top:20px;max-width:520px;font-size:1rem;color:var(--muted)}
+  @media(min-width:980px){.hero-lead{font-size:1.05rem;margin-top:22px}}
+  .hero-cta{margin-top:26px}
+  .stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--border);padding-top:22px}
+  .stats dt{font-size:.66rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+  .stats dd{margin-top:6px;font-size:1.5rem;font-weight:900}
+  @media(min-width:980px){.stats dd{font-size:1.75rem}}
+  .hero-img-wrap{position:relative}
+  .hero-img-wrap::before{content:"";position:absolute;inset:-20px;border-radius:24px;background:linear-gradient(135deg,rgba(200,52,138,.3),rgba(216,58,58,.2),rgba(241,198,74,.2));filter:blur(60px);z-index:-1}
+  .hero-img-wrap img{border-radius:20px;border:1px solid var(--border);box-shadow:0 30px 80px -20px rgba(0,0,0,.6);width:100%;object-fit:cover;max-height:72vh}
+  /* sections */
+  section.band{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(35,23,21,.3);padding:96px 0;backdrop-filter:blur(8px)}
+  section.plain{padding:96px 0}
+  @media(min-width:768px){section.band,section.plain{padding:128px 0}}
+  .center{text-align:center;max-width:900px;margin:0 auto}
+  h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-top:16px}
+  h2.big{font-size:clamp(2rem,5vw,4rem)}
+  .lead{margin-top:32px;max-width:760px;font-size:1.125rem;color:var(--muted)}
+  @media(min-width:768px){.lead{font-size:1.25rem}}
+  .lead.center{margin-left:auto;margin-right:auto}
+  /* cards */
+  .grid-3{display:grid;gap:24px;margin-top:64px;grid-template-columns:1fr}
+  @media(min-width:780px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+  .grid-2{display:grid;gap:24px;margin-top:64px;grid-template-columns:1fr}
+  @media(min-width:780px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+  .card{border:1px solid var(--border);background:rgba(35,23,21,.4);border-radius:16px;padding:32px;backdrop-filter:blur(8px);transition:border-color .3s}
+  .card:hover{border-color:rgba(232,149,74,.4)}
+  .card .num{font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;color:var(--muted)}
+  .card h3{margin-top:16px;font-size:1.25rem}
+  .card p{margin-top:16px;color:var(--muted)}
+  .numgrid{display:grid;gap:1px;margin-top:64px;background:var(--border);border-radius:16px;overflow:hidden;grid-template-columns:1fr}
+  @media(min-width:780px){.numgrid{grid-template-columns:repeat(3,1fr)}}
+  .numcell{background:var(--bg);padding:32px}
+  @media(min-width:768px){.numcell{padding:40px}}
+  .numcell .n{font-family:ui-monospace,monospace;font-size:3rem;font-weight:900}
+  .numcell h3{margin-top:24px;font-size:1.25rem}
+  .numcell p{margin-top:16px;color:var(--muted)}
+  .scards .card{background:linear-gradient(135deg,rgba(35,23,21,.6),rgba(35,23,21,.2))}
+  .scards .card h3{font-size:1.5rem}
+  /* for whom */
+  .twocol{display:grid;gap:64px;align-items:center;grid-template-columns:1fr}
+  @media(min-width:980px){.twocol{grid-template-columns:1fr 1fr}}
+  .img-soft{position:relative}
+  .img-soft::before{content:"";position:absolute;inset:-16px;border-radius:24px;background:linear-gradient(45deg,rgba(216,58,58,.2),rgba(241,198,74,.2));filter:blur(60px);z-index:-1}
+  .img-soft img{border-radius:16px;width:100%}
+  ul.checks{margin-top:40px;list-style:none;display:flex;flex-direction:column;gap:20px}
+  ul.checks li{display:flex;gap:16px}
+  ul.checks li::before{content:"";flex:0 0 8px;width:8px;height:8px;margin-top:10px;border-radius:50%;background:linear-gradient(90deg,var(--magenta),var(--gold))}
+  /* FAQ */
+  .faq{margin-top:64px;display:flex;flex-direction:column;gap:16px}
+  details.faq-item{border:1px solid var(--border);background:rgba(26,17,16,.6);border-radius:16px;padding:24px;backdrop-filter:blur(8px);transition:border-color .3s}
+  details.faq-item:hover{border-color:rgba(232,149,74,.4)}
+  details.faq-item>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:1.125rem;font-weight:600}
+  details.faq-item>summary::-webkit-details-marker{display:none}
+  details.faq-item>summary::after{content:"+";font-size:1.5rem;color:var(--amber);transition:transform .3s}
+  details.faq-item[open]>summary::after{transform:rotate(45deg)}
+  details.faq-item>p{margin-top:16px;color:var(--muted)}
+  /* final */
+  .final h2{font-size:clamp(2.25rem,6vw,4.5rem);line-height:1.05}
+  /* footer */
+  footer{border-top:1px solid var(--border);margin-top:0}
+  .footer-row{max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:16px;font-size:.875rem;color:var(--muted)}
+  @media(min-width:768px){.footer-row{flex-direction:row;align-items:center;justify-content:space-between}}
+  .brand{font-size:.72rem;text-transform:uppercase;letter-spacing:.25em;color:var(--fg);font-weight:800}
+  /* === BLUR-IN SCROLL REVEAL === */
+  .reveal{
+    opacity:0;
+    filter:blur(16px);
+    transform:translateY(28px);
+    transition:opacity 1s cubic-bezier(.2,.7,.2,1),filter 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);
+    will-change:opacity,filter,transform;
+  }
+  .reveal.in{opacity:1;filter:blur(0);transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;filter:none;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <span>Agência de Tráfego Pago</span>
+  <a href="https://instagram.com/digitalboostermk" target="_blank" rel="noopener">@digitalboostermk</a>
+</header>
+<main>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="pill reveal">Cresça com previsibilidade</div>
+        <h1 class="hero-title reveal">
+          <span class="text-grad">Constância constrói resultados</span>
+          <span> que talento sozinho</span>
+          <span class="text-grad"> nunca sustenta.</span>
+        </h1>
+        <p class="hero-lead reveal">Criamos uma operação de tráfego pago, posicionamento e conversão para gerar mais fluxo de procura pelo seu serviço, fortalecer sua autoridade e transformar marketing em crescimento previsível.</p>
+        <div class="hero-cta reveal">
+          <a class="btn" href="https://whatsapp.faleconosco.chat/redirect/ad1590486" target="_blank" rel="noopener">Agendar diagnóstico estratégico <span aria-hidden>→</span></a>
+        </div>
+        <dl class="stats reveal">
+          <div><dt>Clientes ativos</dt><dd class="text-grad">+40</dd></div>
+          <div><dt>Gerenciados</dt><dd class="text-grad">+R$3M</dd></div>
+          <div><dt>Em vendas</dt><dd class="text-grad">Milhares</dd></div>
+        </dl>
+      </div>
+      <div class="hero-img-wrap reveal">
+        <img src="/founders.png" alt="Sócios da Digital Booster" loading="eager" />
+      </div>
+    </div>
+  </section>
+  <!-- PROBLEM -->
+  <section class="band">
+    <div class="wrap center">
+      <p class="eyebrow reveal">Indicação é bom</p>
+      <h2 class="big reveal">…mas <span class="text-grad">depender dela é amadorismo.</span></h2>
+      <p class="lead center reveal">Se o seu faturamento sobe quando te indicam e trava quando o mercado esfria, você não tem uma operação comercial previsível. <strong style="color:var(--fg)">Tem sorte.</strong> Ajudamos profissionais e empresas que já entregam um bom serviço, mas ainda não construíram uma máquina de captação à altura da qualidade que possuem.</p>
+    </div>
+  </section>
+  <!-- DIFERENCIAL -->
+  <section class="plain wrap">
+    <div style="max-width:760px">
+      <p class="eyebrow reveal">Nosso diferencial</p>
+      <h2 class="reveal">Mais do que anúncios: <span class="text-grad">estratégia para transformar atenção em faturamento.</span></h2>
+      <p class="lead reveal">Gestão de tráfego sem processo, sem leitura de dados e sem conversão comercial é só desperdício com aparência profissional.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><div class="num">01</div><h3>Decisão baseada em dados</h3><p>Monitoramos campanha, custo por lead, taxa de conversão e retorno para tomar decisões que façam sentido para o seu caixa.</p></div>
+      <div class="card reveal"><div class="num">02</div><h3>Comunicação clara e execução rápida</h3><p>Você não precisa de burocracia, termo bonito e reunião vazia. Precisa de clareza, acompanhamento e um time que resolva.</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>Estratégia aplicada ao seu momento</h3><p>Cada negócio tem um gargalo. Tráfego, oferta, posicionamento, atendimento ou processo comercial. Identificamos e ajustamos a rota.</p></div>
+    </div>
+  </section>
+  <!-- POR QUE NÃO CRESCE -->
+  <section class="band">
+    <div class="wrap">
+      <div style="max-width:760px">
+        <h2 class="reveal">Por que seu negócio ainda cresce <span class="text-grad">abaixo do que poderia?</span></h2>
+        <p class="lead reveal">Na maioria dos casos, o problema não é falta de competência técnica. É falta de captação previsível.</p>
+      </div>
+      <div class="numgrid">
+        <div class="numcell reveal"><div class="n text-grad">01</div><h3>Você ainda depende do boca a boca</h3><p>Indicação ajuda, mas não sustenta crescimento. Se o seu negócio depende disso para vender, você não controla a demanda.</p></div>
+        <div class="numcell reveal"><div class="n text-grad">02</div><h3>Seu faturamento oscila mais do que deveria</h3><p>Tem mês bom, mês fraco e mês que ninguém sabe explicar. Isso acontece quando não existe uma estratégia contínua de aquisição.</p></div>
+        <div class="numcell reveal"><div class="n text-grad">03</div><h3>Seu mercado não percebe seu valor</h3><p>Sem posicionamento certo, você vira comparação de preço. E quem vira comparação sempre perde margem, autoridade e paz.</p></div>
+      </div>
+      <div class="reveal" style="margin-top:48px;display:flex;justify-content:center">
+        <a class="btn" href="https://whatsapp.faleconosco.chat/redirect/ad1590486" target="_blank" rel="noopener">Quero agendar agora <span aria-hidden>→</span></a>
+      </div>
+    </div>
+  </section>
+  <!-- SERVIÇOS -->
+  <section class="plain wrap">
+    <div style="max-width:760px">
+      <p class="eyebrow reveal">O que fazemos na prática</p>
+      <h2 class="reveal">Estruturamos sua operação para atrair <span class="text-grad">clientes qualificados</span> e aumentar sua previsibilidade comercial.</h2>
+    </div>
+    <div class="grid-2 scards">
+      <div class="card reveal"><h3 class="text-grad">Gestão de tráfego pago</h3><p>Campanhas em Google, Meta, TikTok e YouTube com foco em geração de demanda, leads qualificados e retorno sobre investimento.</p></div>
+      <div class="card reveal"><h3 class="text-grad">Posicionamento e comunicação</h3><p>Ajustamos a forma como sua marca se apresenta para aumentar percepção de valor e atrair o público certo.</p></div>
+      <div class="card reveal"><h3 class="text-grad">Conversão comercial</h3><p>Apoiamos sua operação de atendimento e vendas para que os leads gerados não morram no caminho.</p></div>
+      <div class="card reveal"><h3 class="text-grad">Páginas de alta conversão</h3><p>Criamos estruturas pensadas para transformar clique em contato e contato em oportunidade real.</p></div>
+    </div>
+  </section>
+  <!-- PARA QUEM -->
+  <section class="band">
+    <div class="wrap twocol">
+      <div class="img-soft reveal">
+        <img src="/collage.png" alt="Equipe Digital Booster em evento" />
+      </div>
+      <div>
+        <h2 class="reveal">Resultados que <span class="text-grad">não dependem de discurso.</span></h2>
+        <p class="lead reveal">Não somos para quem quer um milagre. Somos para quem quer escala com estratégia. Tráfego pago não é mágica — é investimento, processo e decisão inteligente.</p>
+        <ul class="checks">
+          <li class="reveal">Negócios que investem a partir de R$ 2.000 por mês em mídia paga</li>
+          <li class="reveal">Empresas e profissionais com estrutura mínima de atendimento para receber leads</li>
+          <li class="reveal">Líderes que querem crescer com consistência, não viver de tentativa e erro</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- QUEM SOMOS -->
+  <section class="plain wrap" style="max-width:900px;text-align:center">
+    <p class="eyebrow reveal">Quem está por trás da operação</p>
+    <h2 class="reveal">A <span class="text-grad">Digital Booster</span> constrói operações de captação previsível.</h2>
+    <div style="margin-top:32px;display:flex;flex-direction:column;gap:24px;font-size:1.125rem;color:var(--muted)">
+      <p class="reveal">Somos uma empresa especializada em tráfego pago e crescimento comercial. Já gerenciamos mais de <strong style="color:var(--fg)">R$ 2 milhões em mídia paga</strong> e atendemos hoje <strong style="color:var(--fg)">mais de 40 clientes ativos</strong>, aplicando um modelo que une aquisição, comunicação e conversão.</p>
+      <p class="reveal">Fazemos parte do <strong style="color:var(--fg)">Subido Master</strong>, um dos principais masterminds de agências de tráfego do Brasil. Nosso sócio Arthur é professor do <strong style="color:var(--fg)">Subido Pro</strong>, o único MBA de Tráfego Pago da América Latina.</p>
+    </div>
+  </section>
+  <!-- FAQ -->
+  <section class="band">
+    <div class="wrap" style="max-width:900px">
+      <h2 class="reveal" style="text-align:center">Perguntas <span class="text-grad">respondidas.</span></h2>
+      <div class="faq">
+        <details class="faq-item reveal"><summary>O tráfego pago vai me trazer pessoas desqualificadas?</summary><p>Pode trazer parte delas, sim. Isso é normal. O ponto não é eliminar 100% dos curiosos, e sim aumentar o volume de oportunidades qualificadas e melhorar o filtro ao longo da campanha, da página e do atendimento.</p></details>
+        <details class="faq-item reveal"><summary>Em quanto tempo começo a ver resultado?</summary><p>Depende do seu mercado, da sua oferta, do investimento, da maturidade da sua operação e da velocidade do seu atendimento. Analisamos seu cenário para construir uma estratégia coerente com a sua realidade.</p></details>
+        <details class="faq-item reveal"><summary>Como vou saber se o investimento está valendo a pena?</summary><p>Você acompanha os principais indicadores com clareza: investimento, leads, custo por resultado e evolução da operação. Decisão boa se toma com número, não com achismo.</p></details>
+        <details class="faq-item reveal"><summary>Vocês atendem qualquer negócio?</summary><p>Não. Trabalhamos com empresas e profissionais que já têm estrutura, serviço validado e intenção real de crescer com estratégia.</p></details>
+      </div>
+    </div>
+  </section>
+  <!-- FINAL -->
+  <section class="plain wrap final" style="max-width:900px;text-align:center;padding-top:128px;padding-bottom:128px">
+    <h2 class="reveal">Seu negócio vai continuar esperando indicação <span class="text-grad">ou vai começar a gerar demanda de forma previsível?</span></h2>
+    <p class="lead center reveal">Agende um diagnóstico estratégico e veja como transformar seu marketing em uma operação de crescimento.</p>
+    <div class="reveal" style="margin-top:40px;display:flex;justify-content:center">
+      <a class="btn" href="https://whatsapp.faleconosco.chat/redirect/ad1590486" target="_blank" rel="noopener">Quero agendar agora <span aria-hidden>→</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <div>
+      <div class="brand">Digital Booster</div>
+      <div style="margin-top:4px">Agência de tráfego pago · © <span id="y"></span></div>
+    </div>
+    <a href="https://instagram.com/digitalboostermk" target="_blank" rel="noopener">@digitalboostermk</a>
+  </div>
+</footer>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // Blur-in on scroll (also fires for elements already in view on load).
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = Math.min(i % 6, 5) * 70 + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
