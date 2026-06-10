@@ -62,27 +62,32 @@
   }
   .btn:hover{transform:translateY(-2px);box-shadow:0 30px 80px -20px rgba(216,58,58,.6)}
   /* nav */
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:24px;font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);max-width:1200px;margin:0 auto}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:32px 32px 24px;font-size:.6rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);max-width:1200px;margin:0 auto}
+  @media(min-width:768px){.nav{padding:24px;font-size:.72rem;letter-spacing:.2em}}
   .nav a:hover{color:var(--fg)}
   /* hero — compact, fits laptop viewport */
   .hero{padding:16px 0 56px}
-  .hero-grid{display:grid;gap:32px;align-items:start;grid-template-columns:1fr}
+  .hero-grid{display:grid;gap:32px;align-items:start;justify-items:center;grid-template-columns:1fr}
   @media(min-width:980px){
-    .hero-grid{grid-template-columns:1.25fr 1fr;gap:40px}
+    .hero-grid{grid-template-columns:1.25fr 1fr;gap:40px;justify-items:start}
     .hero{padding:24px 0 48px;min-height:calc(100vh - 72px);display:flex;align-items:center}
     .hero>.hero-grid{width:100%}
     .hero .btn{padding:.85rem 1.6rem;font-size:.95rem}
+    .hero-grid > div:first-child {
+      align-items: flex-start;
+    }
   }
-  .pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border);background:rgba(35,23,21,.5);padding:5px 14px;border-radius:9999px;font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-bottom:18px;backdrop-filter:blur(8px)}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid var(--border);background:rgba(35,23,21,.5);padding:5px 14px;border-radius:9999px;font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-bottom:18px;backdrop-filter:blur(8px)}
   .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber)}
   h1.hero-title{font-size:clamp(2rem,4.6vw,3.75rem);font-weight:900;line-height:1.02}
   .hero-title span{display:inline}
-  .hero-lead{margin-top:20px;max-width:520px;font-size:1rem;color:var(--muted)}
+  .hero-lead{margin-top:20px;max-width:520px;font-size:1rem;color:var(--muted);padding:0 16px;}
   @media(min-width:980px){.hero-lead{font-size:1.05rem;margin-top:22px}}
-  .hero-cta{margin-top:26px}
-  .stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--border);padding-top:22px}
+  .hero-cta{margin-top:26px;display:flex;justify-content:center}
+  .stats-wrapper{width:100%;display:flex;justify-content:center;}
+  .stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--border);padding-top:22px;text-align:center;width:100%;}
   .stats dt{font-size:.66rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
-  .stats dd{margin-top:6px;font-size:1.5rem;font-weight:900}
+  .stats dd{margin-top:6px;font-size:1.5rem;font-weight:90}
   @media(min-width:980px){.stats dd{font-size:1.75rem}}
   .hero-img-wrap{position:relative}
   .hero-img-wrap::before{content:"";position:absolute;inset:-20px;border-radius:24px;background:linear-gradient(135deg,rgba(200,52,138,.3),rgba(216,58,58,.2),rgba(241,198,74,.2));filter:blur(60px);z-index:-1}
@@ -154,6 +159,39 @@
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;filter:none;transform:none;transition:none}
   }
+  @media(max-width:767px){
+    /* Center all text on mobile */
+    .hero-title, .hero-lead, .card, .numcell, ul.checks, ul.checks li, details.faq-item {
+      text-align: center;
+    }
+    /* Add padding to all text containers touching edges */
+    .hero-lead, .lead, .card, .numcell, details.faq-item {
+      padding: 0 16px;
+    }
+    ul.checks li {
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+    }
+    ul.checks li::before {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+    /* Add padding to images */
+    .hero-img-wrap {
+      padding: 0 16px;
+    }
+    .img-soft {
+      padding: 0 16px;
+    }
+    /* Center hero grid content and disable justify-items for desktop override */
+    .hero-grid > div:first-child {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
 </style>
 </head>
 <body>
@@ -176,11 +214,13 @@
         <div class="hero-cta reveal">
           <a class="btn" href="https://wa.me/553199785240" target="_blank" rel="noopener">Agendar diagnóstico estratégico <span aria-hidden>→</span></a>
         </div>
-        <dl class="stats reveal">
-          <div><dt>Clientes ativos</dt><dd class="text-grad">+40</dd></div>
-          <div><dt>Gerenciados</dt><dd class="text-grad">+R$3M</dd></div>
-          <div><dt>Em vendas</dt><dd class="text-grad">Milhares</dd></div>
-        </dl>
+        <div class="stats-wrapper reveal">
+          <dl class="stats">
+            <div><dt>Clientes ativos</dt><dd class="text-grad">+40</dd></div>
+            <div><dt>Gerenciados</dt><dd class="text-grad">+R$3M</dd></div>
+            <div><dt>Em vendas</dt><dd class="text-grad">Milhares</dd></div>
+          </dl>
+        </div>
       </div>
       <div class="hero-img-wrap reveal">
         <img src="/founders.png" alt="Sócios da Digital Booster" loading="eager" />
@@ -191,13 +231,13 @@
   <section class="band">
     <div class="wrap center">
       <p class="eyebrow reveal">Indicação é bom</p>
-      <h2 class="big reveal">…mas <span class="text-grad">depender dela é amadorismo.</span></h2>
+      <h2 class="big reveal">…mas depender dela <span class="text-grad" style="white-space: nowrap;"> é amadorismo.</span></h2>
       <p class="lead center reveal">Se o seu faturamento sobe quando te indicam e trava quando o mercado esfria, você não tem uma operação comercial previsível. <strong style="color:var(--fg)">Tem sorte.</strong> Ajudamos profissionais e empresas que já entregam um bom serviço, mas ainda não construíram uma máquina de captação à altura da qualidade que possuem.</p>
     </div>
   </section>
   <!-- DIFERENCIAL -->
   <section class="plain wrap">
-    <div style="max-width:760px">
+    <div style="max-width:760px; margin: 0 auto; text-align: center;">
       <p class="eyebrow reveal">Nosso diferencial</p>
       <h2 class="reveal">Mais do que anúncios: <span class="text-grad">estratégia para transformar atenção em faturamento.</span></h2>
       <p class="lead reveal">Gestão de tráfego sem processo, sem leitura de dados e sem conversão comercial é só desperdício com aparência profissional.</p>
@@ -221,13 +261,13 @@
         <div class="numcell reveal"><div class="n text-grad">03</div><h3>Seu mercado não percebe seu valor</h3><p>Sem posicionamento certo, você vira comparação de preço. E quem vira comparação sempre perde margem, autoridade e paz.</p></div>
       </div>
       <div class="reveal" style="margin-top:48px;display:flex;justify-content:center">
-        <a class="btn" href="https://whatsapp.faleconosco.chat/redirect/ad1590486" target="_blank" rel="noopener">Quero agendar agora <span aria-hidden>→</span></a>
+        <a class="btn" href="https://wa.me/553199785240" target="_blank" rel="noopener">Quero agendar agora <span aria-hidden>→</span></a>
       </div>
     </div>
   </section>
   <!-- SERVIÇOS -->
   <section class="plain wrap">
-    <div style="max-width:760px">
+    <div style="max-width:760px; margin: 0 auto; text-align: center;">
       <p class="eyebrow reveal">O que fazemos na prática</p>
       <h2 class="reveal">Estruturamos sua operação para atrair <span class="text-grad">clientes qualificados</span> e aumentar sua previsibilidade comercial.</h2>
     </div>
@@ -281,7 +321,7 @@
     <h2 class="reveal">Seu negócio vai continuar esperando indicação <span class="text-grad">ou vai começar a gerar demanda de forma previsível?</span></h2>
     <p class="lead center reveal">Agende um diagnóstico estratégico e veja como transformar seu marketing em uma operação de crescimento.</p>
     <div class="reveal" style="margin-top:40px;display:flex;justify-content:center">
-      <a class="btn" href="https://whatsapp.faleconosco.chat/redirect/ad1590486" target="_blank" rel="noopener">Quero agendar agora <span aria-hidden>→</span></a>
+      <a class="btn" href="https://wa.me/553199785240" target="_blank" rel="noopener">Quero agendar agora <span aria-hidden>→</span></a>
     </div>
   </section>
 </main>
